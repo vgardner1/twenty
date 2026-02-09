@@ -5,6 +5,7 @@ import { inspect } from 'util';
 import { OUTPUT_DIR } from 'twenty-shared/application';
 import { runCliCommand } from '@/cli/__tests__/integration/utils/run-cli-command.util';
 import { testConfig } from '@/cli/__tests__/constants/testConfig';
+import { afterAll } from 'vitest';
 
 inspect.defaultOptions.depth = 10;
 
@@ -53,22 +54,9 @@ const queryMetadata = async (
 
 describe('Application: server-side verification of rich-app', () => {
   const appPath = resolve(__dirname, '../');
-  let client: AxiosInstance;
+  const client = createMetadataClient();
 
   beforeAll(async () => {
-    client = createMetadataClient();
-
-    expect(existsSync(appPath)).toBe(true);
-
-    const authResult = await runCliCommand({
-      command: 'auth:status',
-      args: [appPath],
-      timeout: 5_000,
-      waitForOutput: '✓ Valid',
-    });
-
-    expect(authResult.success).toBe(true);
-
     await runCliCommand({
       command: 'app:dev',
       args: [appPath],
@@ -76,6 +64,14 @@ describe('Application: server-side verification of rich-app', () => {
     });
 
     expect(existsSync(join(appPath, OUTPUT_DIR, 'manifest.json'))).toBe(true);
+  });
+
+  afterAll(async () => {
+    await runCliCommand({
+      command: 'app:uninstall',
+      args: [appPath, '-y'],
+      waitForOutput: 'Application uninstalled successfully',
+    });
   });
 
   describe('entities created in database', () => {
