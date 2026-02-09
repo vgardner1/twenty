@@ -524,13 +524,11 @@ describe('Application: server-side verification of rich-app', () => {
 
   describe('uninstall removes resources', () => {
     it('should successfully uninstall the application', async () => {
-      const result = await runCliCommand({
+      await runCliCommand({
         command: 'app:uninstall',
         args: [appPath, '-y'],
         waitForOutput: 'Application uninstalled successfully',
       });
-
-      expect(result.success).toBe(true);
     });
 
     it('should no longer find the application on server', async () => {

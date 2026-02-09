@@ -77,11 +77,15 @@ export const runCliCommand = (
 
     child.on('close', (code) => {
       clearTimeout(timeoutId);
+      if (code !== 0) {
+        console.log('error', output);
+      }
       resolve({ success: code === 0, output });
     });
 
     child.on('error', () => {
       clearTimeout(timeoutId);
+      console.log('error', output);
       resolve({ success: false, output });
     });
   });

@@ -1,4 +1,5 @@
-import { defineLogicFunction } from '@/sdk';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { defineLogicFunction } from 'twenty-sdk';
 import { testFunction2 } from '../utils/test-function-2.util';
 
 export default defineLogicFunction({
