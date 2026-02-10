@@ -14,6 +14,7 @@ import { SpreadsheetImportProvider } from '@/spreadsheet-import/provider/compone
 import { RecordIndexCalendarContainer } from '@/object-record/record-index/components/RecordIndexCalendarContainer';
 import { RecordIndexFiltersToContextStoreEffect } from '@/object-record/record-index/components/RecordIndexFiltersToContextStoreEffect';
 import { ViewBar } from '@/views/components/ViewBar';
+import { ViewBottomTabBar } from '@/views/components/ViewBottomTabBar';
 import { ViewType } from '@/views/types/ViewType';
 
 const StyledContainer = styled.div`
@@ -84,6 +85,7 @@ export const RecordIndexContainer = () => {
             />
           </StyledContainerWithPadding>
         )}
+        <ViewBottomTabBar />
       </StyledContainer>
     </>
   );
