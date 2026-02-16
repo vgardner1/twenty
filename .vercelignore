@@ -1,0 +1,13 @@
+node_modules
+.nx
+.git
+packages/twenty-server/src
+packages/twenty-server/test
+packages/twenty-website/src
+packages/twenty-emails/src
+packages/twenty-zapier/src
+packages/twenty-e2e-testing/src
+packages/twenty-docker
+packages/twenty-apps
+test_contacts*.csv
+*.log
