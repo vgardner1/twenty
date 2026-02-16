@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npx nx build twenty-shared && cd packages/twenty-front && VITE_DISABLE_TYPESCRIPT_CHECKER=true NODE_OPTIONS=--max-old-space-size=8192 npx vite build",
+  "outputDirectory": "packages/twenty-front/build",
+  "installCommand": "YARN_ENABLE_IMMUTABLE_INSTALLS=false yarn install",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
